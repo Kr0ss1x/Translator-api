@@ -1,0 +1,15 @@
+from sqlalchemy import Column, Integer, String, Text, DateTime
+from sqlalchemy.sql import func
+from app.database import Base
+
+class TranslationRequest(Base):
+    __tablename__ = "requests_history"
+
+    id = Column(Integer, primary_key=True, index=True)
+    input_text = Column(Text, nullable=False)
+    result_text = Column(Text, nullable=False)
+    model_name = Column(String(255), nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    
+    def __repr__(self):
+        return f"<TranslationRequest(id={self.id}, model={self.model_name})>"
